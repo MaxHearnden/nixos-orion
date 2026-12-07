@@ -26,9 +26,6 @@ in
       };
     };
 
-    # Enable systemd in the initramfs (required for overlay etc)
-    initrd.systemd.enable = true;
-
     kernel.sysctl = {
       "net.core.fb_tunnels_only_for_init_net" = 2;
       "net.ipv4.conf.all.forwarding" = true;

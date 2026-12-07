@@ -106,7 +106,7 @@ in
         }
       '';
       package = pkgs.caddy.withPlugins {
-        hash = "sha256-BJix/njl3cHGIOO7+LlRxz0dS5cQ22qDJwWKPMFO38w=";
+        hash = "sha256-cVBwcTIx1NtTNfd+sOFRy4ANtCdFKWo6qqIVOCcs3KY=";
         plugins = [
           "github.com/caddy-dns/rfc2136@v1.0.0"
           "github.com/mholt/caddy-l4@v0.1.2"

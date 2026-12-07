@@ -30,7 +30,11 @@ in
       build-dir = "/nix/var/nix/builds";
 
       # Enable experimental features
-      experimental-features = "cgroups nix-command flakes ca-derivations";
+      experimental-features = [
+        "cgroups" "nix-command"
+        "flakes"
+        "ca-derivations"
+      ];
 
       # Keep all outputs of live derivations so that fewer builds and fetches are required
       keep-outputs = true;

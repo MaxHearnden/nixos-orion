@@ -15,10 +15,7 @@ let
 in
 
 {
-  boot = {
-    kernelPackages = pkgs.linuxPackages_latest;
-    initrd.systemd.enable = true;
-  };
+  boot.kernelPackages = pkgs.linuxPackages_latest;
   environment.etc = {
     "machine-id".text = "";
     "resolv.conf".text = ''
