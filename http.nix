@@ -1145,7 +1145,6 @@ in
           IPAddressDeny = "any";
           LockPersonality = true;
           NoNewPrivileges = true;
-          ProcSubset = "pid";
           ProtectClock = true;
           ProtectHome = true;
           ProtectHostname = true;
@@ -1153,7 +1152,7 @@ in
           ProtectProc = "invisible";
           ProtectSystem = "strict";
           RemoveIPC = true;
-          RestrictAddressFamilies = "none";
+          RestrictAddressFamilies = "AF_UNIX";
           RestrictRealtime = true;
           RestrictSUIDSGID = true;
           RestrictNamespaces = true;
