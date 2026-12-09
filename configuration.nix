@@ -531,6 +531,7 @@ in
           ];
           linkConfig.ARP = true;
           networkConfig = {
+            DHCP = true;
             IPv6SendRA = true;
             IPv6AcceptRA = true;
             IPv6PrivacyExtensions = false;
