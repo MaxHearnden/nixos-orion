@@ -331,6 +331,8 @@ in
             # Compress all data
             encode
             header {
+              Content-Security-Policy "default-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+
               # Add a Cross Origin Resource Policy
               Cross-Origin-Resource-Policy same-origin
 
@@ -347,9 +349,46 @@ in
               Referrer-Policy no-referrer
             }
 
-            # Add Content Security Policies
-            route {
-              header Content-Security-Policy "default-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+            handle /cardgames/config.js {
+              # Set the content type of the javascript config shim
+              header /cardgames/config.js content-type "text/javascript; charset=utf-8"
+
+              # Add a javascript content shim
+              respond /cardgames/config.js <<EOF
+                // Config shim for cardgames.zandoodle.me.uk
+                var config = {
+                  server: "wss://wss.cardgames.zandoodle.me.uk/hello",
+                }
+
+                if (typeof module !== 'undefined') {
+                  module.exports = config
+                }
+                EOF
+            }
+
+            handle_path /pentagony/* {
+              header / Content-Security-Policy {file.${gen-csp ''
+                base-uri: null
+                default-src: null
+                script-src-elem: https://cardgames.zandoodle.me.uk/pentagony/dist/pentagony.js
+                style-src-elem: https://cardgames.zandoodle.me.uk/pentagony/pentagony.css
+                connect-src:
+                  https://cardgames.zandoodle.me.uk/pentagony/dist/:
+                    - cards.json
+                    - positions.json
+                frame-ancestors: null
+                form-action: null
+                img-src: https://cardgames.zandoodle.me.uk/pentagony/pentagonyboard1.3.png
+                require-trusted-types-for: "'script'"
+                trusted-types: null
+              ''}}
+              root ${inputs.pentagony.packages.${config.nixpkgs.system}.default}
+            }
+
+            handle {
+              redir / /dalmuti/
+
+              # Add Content Security Policies
               header /dalmuti/ Content-Security-Policy {file.${gen-csp ''
                 default-src: null
                 script-src:
@@ -593,24 +632,9 @@ in
                 style-src:
                   https://cardgames.zandoodle.me.uk/spyfall/spyfall.css
               ''}}
+              root ${cardgames}
             }
 
-            # Set the content type of the javascript config shim
-            header /cardgames/config.js content-type "text/javascript; charset=utf-8"
-            redir / /dalmuti/
-            root * ${cardgames}
-
-            # Add a javascript content shim
-            respond /cardgames/config.js <<EOF
-              // Config shim for cardgames.zandoodle.me.uk
-              var config = {
-                server: "wss://wss.cardgames.zandoodle.me.uk/hello",
-              }
-
-              if (typeof module !== 'undefined') {
-                module.exports = config
-              }
-              EOF
             file_server
           '';
         };

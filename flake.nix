@@ -4,6 +4,10 @@
       flake = false;
       url = "git+ssh://git@github.com/MaxHearnden/cardgen.js";
     };
+    pentagony = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "git+ssh://git@github.com/MaxHearnden/cardgen.js?ref=pentagony&dir=pentagony";
+    };
     compsoc-website = {
       flake = false;
       url = "github:MaxHearnden/Compsoc-Website-cobalt";
