@@ -333,8 +333,12 @@ in
             header {
               Content-Security-Policy "default-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
 
+              Cross-Origin-Embedder-Policy require-corp
+
               # Add a Cross Origin Resource Policy
               Cross-Origin-Resource-Policy same-origin
+
+              Cross-Origin-Opener-Policy same-origin
 
               # Force HTTPS use on this domain and all subdomains
               Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
