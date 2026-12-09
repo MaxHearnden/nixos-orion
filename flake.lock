@@ -94,6 +94,29 @@
         "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
       }
     },
+    "pentagony": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "dir": "pentagony",
+        "lastModified": 1796831092,
+        "narHash": "sha256-qQcaUEqHgWmx4l23PtaT052ZG0nDOQMHx22nXS5NOxk=",
+        "ref": "pentagony",
+        "rev": "5b41189b854ca07e9f1f3d3741c510918df0abe2",
+        "revCount": 380,
+        "type": "git",
+        "url": "ssh://git@github.com/MaxHearnden/cardgen.js"
+      },
+      "original": {
+        "dir": "pentagony",
+        "ref": "pentagony",
+        "type": "git",
+        "url": "ssh://git@github.com/MaxHearnden/cardgen.js"
+      }
+    },
     "root": {
       "inputs": {
         "cardgames": "cardgames",
@@ -101,7 +124,8 @@
         "cspc": "cspc",
         "nixos-kexec": "nixos-kexec",
         "nixpkgs": "nixpkgs",
-        "nixpkgs-unstable": "nixpkgs-unstable"
+        "nixpkgs-unstable": "nixpkgs-unstable",
+        "pentagony": "pentagony"
       }
     }
   },
