@@ -384,6 +384,7 @@ in
                 form-action: null
                 img-src: https://cardgames.zandoodle.me.uk/pentagony/pentagonyboard1.3.png
                 require-trusted-types-for: "'script'"
+                sandbox: allow-scripts allow-same-origin allow-forms
                 trusted-types: null
               ''}}
               root ${inputs.pentagony.packages.${config.nixpkgs.system}.default}
