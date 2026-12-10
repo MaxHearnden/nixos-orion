@@ -405,6 +405,12 @@ let dnsdist = pkgs-unstable.${config.nixpkgs.system}.dnsdist; in
       wss.cardgames cname @
       _acme-challenge.wss.cardgames cname _acme-challenge
 
+      chrome-test cname @
+      _acme-challenge.chrome-test cname _acme-challenge
+
+      chrome-cross-origin-test cname @
+      _acme-challenge.chrome-cross-origin-test cname _acme-challenge
+
       conference dname @
 
       ; NS targets musn't be an alias

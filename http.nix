@@ -165,6 +165,38 @@ in
             file_server
           '';
         };
+        "chrome-test.zandoodle.me.uk".extraConfig = ''
+          tls {
+            issuer acme {
+              dns_challenge_override_domain _acme-challenge.zandoodle.me.uk
+              profile shortlived
+            }
+          }
+          header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+          header X-Content-Type-Options nosniff
+          header Cross-Origin-Opener-Policy same-origin
+          root ${./chrome-test}
+          file_server
+        '';
+        "chrome-cross-origin-test.zandoodle.me.uk".extraConfig = ''
+          tls {
+            issuer acme {
+              dns_challenge_override_domain _acme-challenge.zandoodle.me.uk
+              profile shortlived
+            }
+          }
+          header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+          header X-Content-Type-Options nosniff
+          header Cross-Origin-Opener-Policy same-origin
+          header / Content-Type text/html
+          respond / <<EOF
+            <!doctype html>
+
+            <html lang=en>
+
+            <iframe src=https://chrome-test.zandoodle.me.uk/json-test.html></iframe>
+            EOF
+        '';
         "maxhearnden.me.uk".extraConfig = ''
           tls {
             issuer acme {
