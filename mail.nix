@@ -123,6 +123,7 @@
           smtpd_tls_mandatory_ciphers = "high";
           smtpd_tls_mandatory_protocols = ">=TLSv1.2";
           smtpd_tls_protocols = ">=TLSv1.2";
+          smtpd_tls_received_header = "yes";
           tls_config_file = "/etc/postfix-ssl.conf";
           tls_config_name = "postfix";
           tls_high_cipherlist = "ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256";
@@ -151,6 +152,7 @@
         };
       };
       submissionsOptions = {
+        smtpd_tls_received_header = "no";
         smtpd_tls_security_level = "encrypt";
         smtpd_sasl_auth_enable = "yes";
         smtpd_client_restrictions = "permit_sasl_authenticated,reject";
