@@ -410,7 +410,6 @@ in
                   https://cardgames.zandoodle.me.uk/pentagony/dist/:
                   - pentagony.js
                   - pentagonyFrontend.js
-                  - pentagonyWorker.js
                 style-src-elem: https://cardgames.zandoodle.me.uk/pentagony/pentagony.css
                 connect-src:
                   https://cardgames.zandoodle.me.uk/pentagony/dist/:
@@ -421,13 +420,13 @@ in
                 img-src: https://cardgames.zandoodle.me.uk/pentagony/pentagonyboard1.3.png
                 sandbox: allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox
                 trusted-types: null
+                child-src: https://cardgames.zandoodle.me.uk/pentagony/dist/pentagonyWorker.js
                 worker-src: https://cardgames.zandoodle.me.uk/pentagony/dist/pentagonyWorker.js
               ''}}
               header /dist/pentagonyWorker.js Content-Security-Policy {file.${gen-csp ''
                 base-uri: null
                 default-src: null
-                script-src:
-                  https://cardgames.zandoodle.me.uk/pentagony/dist/pentagony.js
+                script-src: https://cardgames.zandoodle.me.uk/pentagony/dist/pentagony.js
                 connect-src:
                   https://cardgames.zandoodle.me.uk/pentagony/dist/:
                     - cards.json
