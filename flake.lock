@@ -102,11 +102,11 @@
       },
       "locked": {
         "dir": "pentagony",
-        "lastModified": 1797268801,
-        "narHash": "sha256-UP0KXFL+L2WhEfwvg7hQjBwnipp0gbRalImFUmQ6Cqw=",
+        "lastModified": 1797285060,
+        "narHash": "sha256-KM3R8uc/rR+KSsQK8nqHAoH75HUVMl+egqcmvf767SY=",
         "ref": "pentagony",
-        "rev": "c61c5ed7f2928f30e83a91d0938c157607a370c2",
-        "revCount": 388,
+        "rev": "292f2059aacdca853b05a9cd7339202262de036d",
+        "revCount": 390,
         "type": "git",
         "url": "ssh://git@github.com/MaxHearnden/cardgen.js"
       },
