@@ -420,8 +420,10 @@ in
                 img-src: https://cardgames.zandoodle.me.uk/pentagony/pentagonyboard1.3.png
                 sandbox: allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox
                 trusted-types: null
-                child-src: https://cardgames.zandoodle.me.uk/pentagony/dist/pentagonyWorker.js
-                worker-src: https://cardgames.zandoodle.me.uk/pentagony/dist/pentagonyWorker.js
+                worker-src:
+                  https://cardgames.zandoodle.me.uk/pentagony/dist/:
+                    - pentagony.js
+                    - pentagonyWorker.js
               ''}}
               header /dist/pentagonyWorker.js Content-Security-Policy {file.${gen-csp ''
                 base-uri: null
