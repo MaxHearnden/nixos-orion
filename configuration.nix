@@ -514,15 +514,6 @@ in
         };
         "10-internet" = {
           address = [ "192.168.1.201/24" ];
-          extraConfig = ''
-            [IPv6RoutePrefix]
-            Route=fd09:a389:7c1e::/48
-            Preference=low
-          '';
-          ipv6SendRAConfig = {
-            Managed = true;
-            RouterLifetimeSec = 0;
-          };
           ipv6Prefixes = [
             {
               Prefix = "fd09:a389:7c1e:5::/64";
@@ -531,8 +522,6 @@ in
           ];
           linkConfig.ARP = true;
           networkConfig = {
-            DHCP = true;
-            IPv6SendRA = true;
             IPv6AcceptRA = true;
             IPv6PrivacyExtensions = false;
           };
