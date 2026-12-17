@@ -685,7 +685,6 @@ let dnsdist = pkgs-unstable.${config.nixpkgs.system}.dnsdist; in
 
         # Enable DHCP operation on C-VLAN 10, S-VLAN 20 and the web-vm TAP interface
         interface = [
-          "internet"
           "guest"
           "shadow-lan"
           "web-vm"

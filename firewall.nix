@@ -25,7 +25,6 @@
       interfaces = {
         # Allow the TP-link WAP to send logs
         "\"internet\"".allowedTCPPorts = [ 179 465 8465 ];
-        "\"internet\"".allowedUDPPorts = [ 547 ];
 
         # Allow DHCP from managed networks
         web-vm.allowedUDPPorts = [ 67 ];
@@ -222,7 +221,6 @@
 
             # Allow DHCP handled by dnsmasq
             udp dport 67 iifname { shadow-lan, guest, web-vm } socket cgroupv2 level 2 @dnsmasq accept
-            udp dport 547 iifname { shadow-lan, guest, "internet" } socket cgroupv2 level 2 @dnsmasq accept
 
             iifname lo tcp dport 11434 socket cgroupv2 level 2 @ollama_socket accept
 

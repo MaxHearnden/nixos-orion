@@ -522,6 +522,7 @@ in
           ];
           linkConfig.ARP = true;
           networkConfig = {
+            DHCP = true;
             IPv6AcceptRA = true;
             IPv6PrivacyExtensions = false;
           };
