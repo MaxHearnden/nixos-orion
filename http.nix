@@ -297,7 +297,10 @@ in
                 }
               }
 
-              respond "This is a test of config ${inputs.self}"
+              header / Content-Security-Policy "default-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; style-src-elem https://zandoodle.me.uk/page.css"
+
+              root ${./personal-page}
+              file_server
             }
           '';
         };

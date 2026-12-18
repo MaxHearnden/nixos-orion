@@ -88,6 +88,7 @@
           local_login_sender_maps = "inline:{ mail-notification=failure-notification@zandoodle.me.uk }";
           myhostname = "mail.zandoodle.me.uk";
           mynetworks = [""];
+          relayhost = ["[smtp.forwardemail.net]:465"];
           recipient_canonical_classes = "envelope_recipient";
           recipient_canonical_maps = ''
             inline:{
@@ -97,15 +98,19 @@
               @mail.zandoodle.me.uk=@zandoodle.me.uk
               }
           '';
-          sender_canonical_classes = "envelope_sender";
-          sender_canonical_maps = ''
-            inline:{
-              @compsoc-dev.com=@mail.compsoc-dev.com,
-              @maxhearnden.me.uk=@mail.maxhearnden.me.uk,
-              @maxhearnden.uk=@mail.maxhearnden.uk,
-              @zandoodle.me.uk=@mail.zandoodle.me.uk
-              }
-          '';
+          # sender_canonical_classes = "envelope_sender";
+          # sender_canonical_maps = ''
+          #   inline:{
+          #     @compsoc-dev.com=@mail.compsoc-dev.com,
+          #     @maxhearnden.me.uk=@mail.maxhearnden.me.uk,
+          #     @maxhearnden.uk=@mail.maxhearnden.uk,
+          #     @zandoodle.me.uk=@mail.zandoodle.me.uk
+          #     }
+          # '';
+          smtp_sasl_auth_enable = "yes";
+          smtp_sasl_password_maps = "texthash:/var/lib/postfix/forwardemail";
+          smtp_sasl_security_options = "noanonymous";
+          smtp_tls_wrappermode = "yes";
           smtp_tls_ciphers = "high";
           smtp_tls_mandatory_ciphers = "high";
           smtp_tls_mandatory_protocols = ">=TLSv1.2";
@@ -177,10 +182,10 @@
             softfail = "no action";
           }
         '';
-        "dkim_signing.conf".text = ''
-          allow_username_mismatch = true;
-          path = "/var/lib/rspamd/dkim/$domain.$selector.key";
-        '';
+        # "dkim_signing.conf".text = ''
+        #   allow_username_mismatch = true;
+        #   path = "/var/lib/rspamd/dkim/$domain.$selector.key";
+        # '';
         "milter_headers.conf".text = ''
           extended_spam_headers = true;
           use = [ "x-spamd-bar", "authentication-results" ];

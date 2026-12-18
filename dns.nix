@@ -326,12 +326,15 @@ let dnsdist = pkgs-unstable.${config.nixpkgs.system}.dnsdist; in
 
       ; Setup mail exchanges for this domain
       @ mx 10 mail
+      @ mx 20 mx1.forwardemail.net.
+      @ mx 20 mx2.forwardemail.net.
 
       ; Google stuff
       @ txt "google-site-verification=ZDVckD_owTCKFzcbI9VqqGQOoNfd_8C0tKNqRVkiK8I"
 
       ; Setup SPF and DMARC for this domain
-      @ txt "v=spf1 redirect=_spf.zandoodle.me.uk"
+      @ txt "v=spf1 include:spf.forwardemail.net redirect=_spf.zandoodle.me.uk"
+      @ txt "forward-email-site-verification=5cDsfYgeY5"
 
       ; Advertise HTTP/2 and HTTP/3 support for zandoodle.me.uk
       @ https 1 . alpn=h3,h2
@@ -346,7 +349,8 @@ let dnsdist = pkgs-unstable.${config.nixpkgs.system}.dnsdist; in
       _acme-challenge ns dns
 
       ; Setup DMARC
-      _dmarc txt "v=DMARC1;p=reject;aspf=s;adkim=s;fo=0:s:d;rua=mailto:dmarc-reports@zandoodle.me.uk;ruf=mailto:dmarc-reports@zandoodle.me.uk"
+      ; _dmarc txt "v=DMARC1;p=reject;aspf=s;adkim=s;fo=0:s:d;rua=mailto:dmarc-reports@zandoodle.me.uk;ruf=mailto:dmarc-reports@zandoodle.me.uk"
+      _dmarc txt "v=DMARC1; p=reject; pct=100; rua=mailto:dmarc-6b24e117085410bbc5959cd1@forwardemail.net;"
       compsoc-dev.com._report._dmarc txt "v=DMARC1;"
 
       ; Setup DKIM for this domain
@@ -354,6 +358,8 @@ let dnsdist = pkgs-unstable.${config.nixpkgs.system}.dnsdist; in
 
       dkim._domainkey IN TXT ( "v=DKIM1; k=rsa;"
         "p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQC5rMETiYOn53gKGsZ7Nf7pELcvL77PCWi+UCRT4F/ebuCKbwGF5ewQduwuvLLu44kojF1nQPZr/TO44pGeDc7awKS/yYXIWTtSMXI4jhxinglkIazfYJJN0jyn9m22Wkss6hv1ABMdBL9aKn1V3OApJKWu6tdMdLwh2eT5GE7CrQIDAQAB" ) ;
+
+      fe-f040b2ed82._domainkey txt "v=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQChhvLD45VgT9yrK7RhSJrSh53n00DgNQbII9DKIdHSg+7Sb7KQ/N6XfRv8ywK6j/imPMf+iPWZ15OInwmMbLCIJ/ACruS0AeZEgKaD+CznU6VafaXVj912bn9caBaUNzcqg0imy9jPYoC8ponxAbfoEUSeB303NxnPNSKkLzFOrwIDAQAB;"
 
       _kerberos uri 5 1 krb5srv:m:kkdcp:https://zandoodle.me.uk/KdcProxy
       _kerberos uri 10 1 krb5srv:m:udp:local.zandoodle.me.uk
@@ -421,6 +427,8 @@ let dnsdist = pkgs-unstable.${config.nixpkgs.system}.dnsdist; in
 
       dot-check\. txt dot\ check
       dot-check\. txt "v=spf1 -all"
+
+      fe-bounces cname forwardemail.net.
 
       int ns dns
 
