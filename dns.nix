@@ -326,8 +326,6 @@ let dnsdist = pkgs-unstable.${config.nixpkgs.system}.dnsdist; in
 
       ; Setup mail exchanges for this domain
       @ mx 10 mail
-      @ mx 20 mx1.forwardemail.net.
-      @ mx 20 mx2.forwardemail.net.
 
       ; Google stuff
       @ txt "google-site-verification=ZDVckD_owTCKFzcbI9VqqGQOoNfd_8C0tKNqRVkiK8I"
