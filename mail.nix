@@ -109,7 +109,7 @@
           # '';
           smtp_sasl_auth_enable = "yes";
           smtp_sasl_password_maps = "texthash:/var/lib/postfix/forwardemail";
-          smtp_sasl_security_options = "noanonymous";
+          smtp_sasl_tls_verified_security_options = "noanonymous";
           smtp_tls_wrappermode = "yes";
           smtp_tls_ciphers = "high";
           smtp_tls_mandatory_ciphers = "high";
