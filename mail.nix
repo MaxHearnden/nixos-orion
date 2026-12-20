@@ -182,10 +182,10 @@
             softfail = "no action";
           }
         '';
-        # "dkim_signing.conf".text = ''
-        #   allow_username_mismatch = true;
-        #   path = "/var/lib/rspamd/dkim/$domain.$selector.key";
-        # '';
+        "dkim_signing.conf".text = ''
+          allow_username_mismatch = true;
+          path = "/var/lib/rspamd/dkim/$domain.$selector.key";
+        '';
         "milter_headers.conf".text = ''
           extended_spam_headers = true;
           use = [ "x-spamd-bar", "authentication-results" ];
