@@ -137,7 +137,7 @@ let dnsdist = pkgs-unstable.${config.nixpkgs.system}.dnsdist; in
       @ caa 128 issue "letsencrypt.org;validationmethods=dns-01"
 
       _acme-challenge cname _acme-challenge.zandoodle.me.uk.
-      _dmarc cname _dmarc.zandoodle.me.uk.
+      _dmarc txt "v=DMARC1;p=reject;aspf=s;adkim=s;fo=0:s:d;rua=mailto:dmarc-reports@zandoodle.me.uk;ruf=mailto:dmarc-reports@zandoodle.me.uk"
 
       default._domainkey TXT "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAs9i5JfSz0iOz0L5xG9OwO8N9bdhY+YT+Hq3AVCupqZmp487NTem0yoPEgfZDqVxGaTFVdCxAMhHHvv08jo6U5Cmubumo8HHGzwvYJux9CCWcbUFlr3994Avs04O5sDSXmeDDuG9rGZmepy0r+Gly0brAKEv6UxM2l1HnBB2qabkCzYUamc9TyH8BUM9PIj3RWVEO/FHo8XjYxwrMLd22inHQ8wAORc3ERXqEEe/XgaxnWmD4ledoqRF8imcmqClXN+2f7+WvsJo+/ovi5Oh7+8WfLyx9KVWwjWHPgd6a9Dm/ArSjiZbzR+DpynQZi+AvUXIxBpeQXlvofl0W+479pwIDAQAB"
 
@@ -354,10 +354,13 @@ let dnsdist = pkgs-unstable.${config.nixpkgs.system}.dnsdist; in
       ; Setup DKIM for this domain
       default._domainkey TXT "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwCuGmFxA7aupe8x7tmSolntpa5qBxyQnGkgsfjyjD57doP55a57KXTxEo6t7buBpua/W6dktcw2zpLp9338yg1wA/9RJwhZclzrH5Kv4gNbMHHvhBbygnoJqbrwFH8+VDNG4NKUl5WKFRiITJXd8Y0xqpPhFwfmd2nITjc8wleGv4eQXmB5ytP8Nj2fE6pd4fGpF7sydnOo5BTBSeb0QtmgbQcReQ05CqwMGEAyKOQFnKMzEAOEtvyXUFyG7hFt4ZsngpRGDM/1d4rI/Kh7oCFfzuhR+ENhZkLqYz9xZ0QZ3GWVon7mXfiVvJL5GBfb9cwLjAGp5QhgN2El2yc/3/QIDAQAB"
 
-      dkim._domainkey IN TXT ( "v=DKIM1; k=rsa;"
-        "p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQC5rMETiYOn53gKGsZ7Nf7pELcvL77PCWi+UCRT4F/ebuCKbwGF5ewQduwuvLLu44kojF1nQPZr/TO44pGeDc7awKS/yYXIWTtSMXI4jhxinglkIazfYJJN0jyn9m22Wkss6hv1ABMdBL9aKn1V3OApJKWu6tdMdLwh2eT5GE7CrQIDAQAB" ) ;
+      dkim._domainkey IN TXT ( "v=DKIM1; k=rsa; "
+        "p=MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAubk5RRejHU5pDS4ZfBwTCJPK9Euf8mecUIRXh7LA+nMSlbgiNFf/gaIiqnLxXreJgMzEW+ohHzKHWbAicWJabkCY2d1VUQpYZfjzXUB7T8tKcrLF34l83joKp6tf4SVC6lqSC4yoNgXlnIz9nHC7axpHIpskUkswkPAsJpa0DEQrUl9FuxChI9y2T9y11ttkm9YxvNiC6KH2jD4zA"
+        "+CbM+mtpM1eWWtrFccvUYEgVegfaiyAnwtljLCi5LIzREsY63U0QihpYIvuebpLwZ7Vp4zIfg2T+LuF/OJqJ+KNj+Ud+ae7H8DNQDU75tYLZi9nXswQfZEgCuRaNXLpWU/WDQxM0VfIPEdXaQ31soz2Aiwuwl6z47C4yOnCeXrk+W1IV5hhJe9f3SXicdLK1yvnm3SWUZjkSp/MMeX/AtrlSF6pzSgbiYJWKa8rEi+7Nlkwc3WP3IG/dfVaWW"
+        "EHiYtP9KAwqrZnVtLxGedanL2fwrM4kOI/aBQspIwoofohMPEhAgMBAAE="
+      )
 
-      fe-f040b2ed82._domainkey txt "v=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQChhvLD45VgT9yrK7RhSJrSh53n00DgNQbII9DKIdHSg+7Sb7KQ/N6XfRv8ywK6j/imPMf+iPWZ15OInwmMbLCIJ/ACruS0AeZEgKaD+CznU6VafaXVj912bn9caBaUNzcqg0imy9jPYoC8ponxAbfoEUSeB303NxnPNSKkLzFOrwIDAQAB;"
+      fe-f040b2ed82._domainkey txt "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAr44BbyEW9tre9Bplwg4VsMh4wE5sktKDV2+Ahi44qMuEt3XrdKsWimBpZtB4UYyjoBZRJHyI1l648GBH58iCyaGdp2+ZbUA+nPmAE6DZBEawCosj0k1Zt4+lc7zpOQUez8l/EDjf29pIdStt2poKSx6suEfT7Dh3LSbdfkb7WIvoDf2fkfmgJeefrC2R5AOdq+6+/NlTN/lH568GzM079ZfjXShRCadj0lZcfCAQPQrO8wEoX7HQ9SdLf80pVqc5MTcqOuQfLT+vuoySLgH9W6V66mDaPWQZW2LhBa7jAWYg2oGnGRhVa33Z6CunWnjGYiZkg63hDZdODjW0wrwQ1QIDAQAB;"
 
       _kerberos uri 5 1 krb5srv:m:kkdcp:https://zandoodle.me.uk/KdcProxy
       _kerberos uri 10 1 krb5srv:m:udp:local.zandoodle.me.uk
