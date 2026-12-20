@@ -126,6 +126,8 @@ let dnsdist = pkgs-unstable.${config.nixpkgs.system}.dnsdist; in
       ; Add google site verification
       @ txt "google-site-verification=oZJUabY5f9TzTiPw8Ml-k8GrRILLRbITIEF8eamsLY4"
 
+      @ txt forward-email-site-verification=iw67NIHzVu
+
       ; Advertise HTTP/2 and HTTP/3 support
       @ HTTPS 1 . alpn=h3,h2
 
@@ -141,12 +143,16 @@ let dnsdist = pkgs-unstable.${config.nixpkgs.system}.dnsdist; in
 
       default._domainkey TXT "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAs9i5JfSz0iOz0L5xG9OwO8N9bdhY+YT+Hq3AVCupqZmp487NTem0yoPEgfZDqVxGaTFVdCxAMhHHvv08jo6U5Cmubumo8HHGzwvYJux9CCWcbUFlr3994Avs04O5sDSXmeDDuG9rGZmepy0r+Gly0brAKEv6UxM2l1HnBB2qabkCzYUamc9TyH8BUM9PIj3RWVEO/FHo8XjYxwrMLd22inHQ8wAORc3ERXqEEe/XgaxnWmD4ledoqRF8imcmqClXN+2f7+WvsJo+/ovi5Oh7+8WfLyx9KVWwjWHPgd6a9Dm/ArSjiZbzR+DpynQZi+AvUXIxBpeQXlvofl0W+479pwIDAQAB"
 
+      fe-1e3abc2682._domainkey txt "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAq8tYd2eizMqSN1dxdDWv+J2dYEKVD+qPfgQju0oRkYiHbDxpnr4gtBGmjaNE6cD3R1mb7bFtZCA38P/QV8zgceGZyGpwL9hpMAaK9qeGCykIPa6Xck/KbtKVzAivcBY2h2JsaWlbo7HXQDw6ghogNu0nQyJsRR0JhRd5XNzsQJgiC4O2AazWRr7pBw3uditgRSy/Lh1bKMZvjaP5zosJRnLBkDeQ3D2RNiR9+dJ2cSibhiMO+QXpHoC1OTChdTOANHsWL/dUSbvu2TBzj4p+jB09GN5gKgSncCAkh3+M1fA2MUtcSB8zMNXD6/7NSJNB6w8e5BvDyN8wPPYE+vxG6wIDAQAB;"
+
       _mta-sts cname _mta-sts.zandoodle.me.uk.
 
       ; Advertise DANE
       _tcp dname _tcp.zandoodle.me.uk.
 
       _tls dname _tls.zandoodle.me.uk.
+
+      fe-bounces cname forwardemail.net.
 
       flag-0be5c4b29b type65534 \# 0
       flag-0be5c4b29b txt "v=spf1 -all"
