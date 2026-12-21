@@ -139,7 +139,7 @@ let dnsdist = pkgs-unstable.${config.nixpkgs.system}.dnsdist; in
       @ caa 128 issue "letsencrypt.org;validationmethods=dns-01"
 
       _acme-challenge cname _acme-challenge.zandoodle.me.uk.
-      _dmarc txt "v=DMARC1;p=reject;aspf=s;adkim=s;fo=0:s:d;rua=mailto:dmarc-reports@zandoodle.me.uk;ruf=mailto:dmarc-reports@zandoodle.me.uk"
+      _dmarc txt "v=DMARC1; aspf=s; p=reject; pct=100; rua=mailto:dmarc-6b2706bd84b8353eef53187c@forwardemail.net;"
 
       default._domainkey TXT "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAs9i5JfSz0iOz0L5xG9OwO8N9bdhY+YT+Hq3AVCupqZmp487NTem0yoPEgfZDqVxGaTFVdCxAMhHHvv08jo6U5Cmubumo8HHGzwvYJux9CCWcbUFlr3994Avs04O5sDSXmeDDuG9rGZmepy0r+Gly0brAKEv6UxM2l1HnBB2qabkCzYUamc9TyH8BUM9PIj3RWVEO/FHo8XjYxwrMLd22inHQ8wAORc3ERXqEEe/XgaxnWmD4ledoqRF8imcmqClXN+2f7+WvsJo+/ovi5Oh7+8WfLyx9KVWwjWHPgd6a9Dm/ArSjiZbzR+DpynQZi+AvUXIxBpeQXlvofl0W+479pwIDAQAB"
 
@@ -354,7 +354,7 @@ let dnsdist = pkgs-unstable.${config.nixpkgs.system}.dnsdist; in
 
       ; Setup DMARC
       ; _dmarc txt "v=DMARC1;p=reject;aspf=s;adkim=s;fo=0:s:d;rua=mailto:dmarc-reports@zandoodle.me.uk;ruf=mailto:dmarc-reports@zandoodle.me.uk"
-      _dmarc txt "v=DMARC1; p=reject; pct=100; rua=mailto:dmarc-6b24e117085410bbc5959cd1@forwardemail.net;"
+      _dmarc txt "v=DMARC1; aspf=s; p=reject; pct=100; rua=mailto:dmarc-6b24e117085410bbc5959cd1@forwardemail.net;"
       compsoc-dev.com._report._dmarc txt "v=DMARC1;"
 
       ; Setup DKIM for this domain
