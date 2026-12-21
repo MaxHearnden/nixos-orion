@@ -166,12 +166,6 @@ in
           '';
         };
         "chrome-test.zandoodle.me.uk".extraConfig = ''
-          tls {
-            issuer acme {
-              dns_challenge_override_domain _acme-challenge.zandoodle.me.uk
-              profile shortlived
-            }
-          }
           header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
           header X-Content-Type-Options nosniff
           header Cross-Origin-Opener-Policy same-origin
@@ -179,12 +173,6 @@ in
           file_server
         '';
         "chrome-cross-origin-test.zandoodle.me.uk".extraConfig = ''
-          tls {
-            issuer acme {
-              dns_challenge_override_domain _acme-challenge.zandoodle.me.uk
-              profile shortlived
-            }
-          }
           header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
           header X-Content-Type-Options nosniff
           header Cross-Origin-Opener-Policy same-origin
@@ -304,6 +292,19 @@ in
             }
           '';
         };
+        "*.zandoodle.me.uk".extraConfig = ''
+          tls {
+            issuer acme {
+              dns_challenge_override_domain _acme-challenge.zandoodle.me.uk
+              profile shortlived
+            }
+          }
+          header {
+            X-Content-Type-Options nosniff
+            Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+            Content-Security-Policy "default-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+          }
+        '';
         "test.zandoodle.me.uk".extraConfig = ''
           tls {
             issuer acme {
@@ -323,14 +324,8 @@ in
             }
           }
         '';
-        "wss.cardgames.zandoodle.me.uk" = {
+        "wss-cardgames.zandoodle.me.uk" = {
           extraConfig = ''
-            tls {
-              issuer acme {
-                dns_challenge_override_domain _acme-challenge.zandoodle.me.uk
-                profile shortlived
-              }
-            }
             header {
               # Add a Cross Origin Resource Policy
               Cross-Origin-Resource-Policy same-origin
@@ -396,7 +391,7 @@ in
               respond /cardgames/config.js <<EOF
                 // Config shim for cardgames.zandoodle.me.uk
                 var config = {
-                  server: "wss://wss.cardgames.zandoodle.me.uk/hello",
+                  server: "wss://wss-cardgames.zandoodle.me.uk/hello",
                 }
 
                 if (typeof module !== 'undefined') {
@@ -481,7 +476,7 @@ in
                 media-src:
                   https://cardgames.zandoodle.me.uk/dalmuti/sound/chord.mp3
                 connect-src:
-                  wss://wss.cardgames.zandoodle.me.uk/hello
+                  wss://wss-cardgames.zandoodle.me.uk/hello
                 base-uri: null
                 frame-ancestors: null
                 form-action: null
@@ -535,7 +530,7 @@ in
                       - dominion.jpg
                       - dominion-parts.png
                 connect-src:
-                  wss://wss.cardgames.zandoodle.me.uk/hello
+                  wss://wss-cardgames.zandoodle.me.uk/hello
                 base-uri: null
                 frame-ancestors: null
                 form-action: null
@@ -571,7 +566,7 @@ in
                 media-src: https://cardgames.zandoodle.me.uk/hearts/sound/chord.mp3
                 style-src: https://cardgames.zandoodle.me.uk/hearts/hearts.css
                 connect-src:
-                  wss://wss.cardgames.zandoodle.me.uk/hello
+                  wss://wss-cardgames.zandoodle.me.uk/hello
                 base-uri: null
                 frame-ancestors: null
                 form-action: null
@@ -620,14 +615,14 @@ in
                       - tokens-thumb47.png
                       - tokens.png
                 connect-src:
-                  wss://wss.cardgames.zandoodle.me.uk/hello
+                  wss://wss-cardgames.zandoodle.me.uk/hello
                 base-uri: null
                 frame-ancestors: null
                 form-action: null
               ''}}
               header /sheriff/ Content-Security-Policy {file.${gen-csp ''
                 base-uri: null
-                connect-src: wss://wss.cardgames.zandoodle.me.uk/hello
+                connect-src: wss://wss-cardgames.zandoodle.me.uk/hello
                 default-src: null
                 form-action: null
                 frame-ancestors: null
@@ -663,7 +658,7 @@ in
               ''}}
               header /spyfall/ Content-Security-Policy {file.${gen-csp ''
                 base-uri: null
-                connect-src: wss://wss.cardgames.zandoodle.me.uk/hello
+                connect-src: wss://wss-cardgames.zandoodle.me.uk/hello
                 default-src: null
                 form-action: null
                 frame-ancestors: null
