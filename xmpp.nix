@@ -39,34 +39,31 @@ let cert_obtained = pkgs.writeShellApplication {
       '';
       virtualHosts = {
         "conference.zandoodle.me.uk".extraConfig = ''
-          tls {
+          tls force_automate {
             issuer acme {
               dns_challenge_override_domain _acme-challenge.zandoodle.me.uk
               profile shortlived
             }
-            force_automate
           }
 
           abort
         '';
         "proxy.zandoodle.me.uk".extraConfig = ''
-          tls {
+          tls force_automate {
             issuer acme {
               dns_challenge_override_domain _acme-challenge.zandoodle.me.uk
               profile shortlived
             }
-            force_automate
           }
 
           abort
         '';
         "uploads.zandoodle.me.uk".extraConfig = ''
-          tls {
+          tls force_automate {
             issuer acme {
               dns_challenge_override_domain _acme-challenge.zandoodle.me.uk
               profile shortlived
             }
-            force_automate
           }
 
           abort
