@@ -43,8 +43,8 @@ let cert_obtained = pkgs.writeShellApplication {
             issuer acme {
               dns_challenge_override_domain _acme-challenge.zandoodle.me.uk
               profile shortlived
-              force_automate
             }
+            force_automate
           }
 
           abort
@@ -54,8 +54,8 @@ let cert_obtained = pkgs.writeShellApplication {
             issuer acme {
               dns_challenge_override_domain _acme-challenge.zandoodle.me.uk
               profile shortlived
-              force_automate
             }
+            force_automate
           }
 
           abort
@@ -65,8 +65,8 @@ let cert_obtained = pkgs.writeShellApplication {
             issuer acme {
               dns_challenge_override_domain _acme-challenge.zandoodle.me.uk
               profile shortlived
-              force_automate
             }
+            force_automate
           }
 
           abort
