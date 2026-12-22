@@ -121,7 +121,7 @@ let dnsdist = pkgs-unstable.${config.nixpkgs.system}.dnsdist; in
 
       ; Setup mail for this domain
       @ mx 10 mail.zandoodle.me.uk.
-      @ txt "v=spf1 redirect=_spf.zandoodle.me.uk"
+      @ txt "v=spf1 ?include:spf.forwardemail.net redirect=_spf.zandoodle.me.uk"
 
       ; Add google site verification
       @ txt "google-site-verification=oZJUabY5f9TzTiPw8Ml-k8GrRILLRbITIEF8eamsLY4"
@@ -337,7 +337,7 @@ let dnsdist = pkgs-unstable.${config.nixpkgs.system}.dnsdist; in
       @ txt "google-site-verification=ZDVckD_owTCKFzcbI9VqqGQOoNfd_8C0tKNqRVkiK8I"
 
       ; Setup SPF and DMARC for this domain
-      @ txt "v=spf1 include:spf.forwardemail.net redirect=_spf.zandoodle.me.uk"
+      @ txt "v=spf1 ?include:spf.forwardemail.net redirect=_spf.zandoodle.me.uk"
       @ txt "forward-email-site-verification=5cDsfYgeY5"
 
       ; Advertise HTTP/2 and HTTP/3 support for zandoodle.me.uk
