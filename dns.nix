@@ -400,11 +400,8 @@ let dnsdist = pkgs-unstable.${config.nixpkgs.system}.dnsdist; in
       $INCLUDE /etc/knot/letsencrypt.zone.include *._tcp.zandoodle.me.uk.
 
       ; Setup SRV records
-      _imaps._tcp SRV 0 10 993 imap
       _kerberos._tcp srv 0 10 88 local
       _kerberos-adm._tcp srv 0 10 749 local
-      _submissions._tcp SRV 0 10 465 smtp
-      _submission._tcp SRV 0 10 587 smtp
       _xmpp-client._tcp SRV 10 10 5222 local-tailscale
       _xmpps-client._tcp SRV 0 10 5223 local-tailscale
       _xmpp-server._tcp SRV 10 10 5269 @
