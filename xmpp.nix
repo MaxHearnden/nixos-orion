@@ -15,13 +15,13 @@ let cert_obtained = pkgs.writeShellApplication {
         "/var/lib/caddy/.local/share/caddy/$2/$1.key"
       touch /var/lib/caddy/certs/ldap-reload
     fi
-    if [ "$1" = imap.int.zandoodle.me.uk ] || [ "$1" = imap.zandoodle.me.uk ]; then
+    if [ "$1" = imap.int.zandoodle.me.uk ]; then
       install -Dm0440 -t /var/lib/caddy/certs \
         "/var/lib/caddy/.local/share/caddy/$2/$1.crt" \
         "/var/lib/caddy/.local/share/caddy/$2/$1.key"
       touch /var/lib/caddy/certs/imap-reload
     fi
-    if [ "$1" = smtp.int.zandoodle.me.uk ] || [ "$1" = mail.int.zandoodle.me.uk ] || [ "$1" = smtp.zandoodle.me.uk ] || [ "$1" = mail.zandoodle.me.uk ]; then
+    if [ "$1" = smtp.int.zandoodle.me.uk ] || [ "$1" = mail.zandoodle.me.uk ]; then
       install -Dm0440 -t /var/lib/caddy/certs \
         "/var/lib/caddy/.local/share/caddy/$2/$1.crt" \
         "/var/lib/caddy/.local/share/caddy/$2/$1.key"
@@ -43,6 +43,7 @@ let cert_obtained = pkgs.writeShellApplication {
             issuer acme {
               dns_challenge_override_domain _acme-challenge.zandoodle.me.uk
               profile shortlived
+              force_automate
             }
           }
 
@@ -53,6 +54,7 @@ let cert_obtained = pkgs.writeShellApplication {
             issuer acme {
               dns_challenge_override_domain _acme-challenge.zandoodle.me.uk
               profile shortlived
+              force_automate
             }
           }
 
@@ -63,6 +65,7 @@ let cert_obtained = pkgs.writeShellApplication {
             issuer acme {
               dns_challenge_override_domain _acme-challenge.zandoodle.me.uk
               profile shortlived
+              force_automate
             }
           }
 

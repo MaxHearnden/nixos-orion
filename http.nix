@@ -299,11 +299,7 @@ in
               profile shortlived
             }
           }
-          header {
-            X-Content-Type-Options nosniff
-            Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
-            Content-Security-Policy "default-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
-          }
+          abort
         '';
         "test.zandoodle.me.uk".extraConfig = ''
           tls {
